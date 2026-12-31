@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calmo - Contact</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 24px 32px;">
+        <a class="logo" href="{% url 'home' %}">
+            <span class="logo-icon">C</span>
+            Calmo
+        </a>
+    </div>
+
+    <section class="hero">
+        <h1>Contact <span>Calmo</span></h1>
+        <p class="subtext">Have questions or suggestions? Feel free to contact us.</p>
+    </section>
+
+    <main class="tasks-section">
+        <div class="task-card">
+            <div>
+                <div class="task-title">Contact Information</div>
+                <p>Email: calmo@example.com</p>
+                <p>Website: Calmo - To Do List</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 24px;">
+            <a class="btn-nav" href="{% url 'home' %}">← Back to Home</a>
+        </div>
+    </main>
+</body>
+</html>

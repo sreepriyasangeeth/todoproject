@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calmo - Add Task</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 24px 32px;">
+        <a class="logo" href="{% url 'home' %}">
+            <span class="logo-icon">C</span>
+            Calmo
+        </a>
+    </div>
+
+    <section class="hero">
+        <h1>Add New <span>Task</span></h1>
+        <p class="subtext">Create, update, or remove a task.</p>
+    </section>
+
+    <main class="tasks-section">
+        <div class="task-card">
+            <form method="POST" class="task-form">
+                {% csrf_token %}
+                <input type="hidden" name="id" value="{{ id }}">
+                {{ form.as_p }}
+                <div class="task-actions">
+                    <button type="submit" name="add" class="btn-save">Save Task</button>
+                    <button type="submit" name="update" class="btn-update">Update</button>
+                    <button type="submit" name="delete" class="btn-delete">Delete</button>
+                    <a class="btn-nav" href="{% url 'home' %}">Back to Home</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

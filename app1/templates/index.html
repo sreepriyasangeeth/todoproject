@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calmo - To Do List</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="logo" href="{% url 'home' %}">
+            <span class="logo-icon">C</span>
+            Calmo
+        </a>
+        <ul class="nav-links">
+            <li><a class="active" href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+        <a class="btn-nav" href="{% url 'add_task' %}">+ Add Task</a>
+    </nav>
+
+    <section class="hero">
+        <h1>A calmer way to <span>organize</span> your day</h1>
+        <p class="subtext">Track pending work, finish tasks, and keep your week clear.</p>
+
+        <div class="float-card left">
+            <div class="float-label">Pending</div>
+            <div class="float-num">{{ pending }}</div>
+            <span class="float-badge blue">Active</span>
+        </div>
+
+        <div class="float-card right">
+            <div class="float-label">Completed</div>
+            <div class="float-num">{{ completed }}</div>
+            <span class="float-badge green">Done</span>
+        </div>
+    </section>
+
+    <main class="tasks-section">
+        <h2>My Tasks ({{ total }})</h2>
+
+        {% for task in tasks %}
+            <div class="task-card {% if task.status != 'Pending' %}dark{% endif %}">
+                <div>
+                    <div class="task-title">{{ task.title }}</div>
+                    <p>{{ task.description }}</p>
+                    <small>Due Date: {{ task.due_date }} · {{ task.status }}</small>
+                </div>
+
+                <div class="task-actions">
+                    <form method="POST" action="{% url 'update_task' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ task.id }}">
+                        <button type="submit" name="edit">Edit</button>
+                    </form>
+
+                   <form method="POST" action="{% url 'complete_task' %}" class="task-actions">
+    {% csrf_token %}
+    <input type="hidden" name="id" value="{{ task.id }}">
+
+    <button type="submit" name="action" value="complete"
+        {% if task.status == 'Completed' %}disabled{% endif %}>
+        Mark Complete
+    </button>
+
+    <button type="submit" name="action" value="pending"
+        {% if task.status == 'Pending' %}disabled{% endif %}>
+        Mark Pending
+    </button>
+</form>
+                    <form method="POST" action="{% url 'delete_task' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ task.id }}">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% empty %}
+            <p class="subtext">No tasks available. Add your first task!</p>
+        {% endfor %}
+    </main>
+</body>
+</html>

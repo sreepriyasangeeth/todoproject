@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calmo - About</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <section class="hero">
+        <h1>About <span>Calmo</span></h1>
+        <p class="subtext">
+            Calmo is a simple task management website designed to help users organize their daily activities.
+        </p>
+    </section>
+
+    <main class="tasks-section">
+        <div class="task-card">
+            <div>
+                <div class="task-title">What You Can Do</div>
+                <p>You can add tasks, update task details, delete tasks, and track completed tasks.</p>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div>
+                <div class="task-title">Our Goal</div>
+                <p>Our goal is to make your daily planning simple, organized, and stress-free.</p>
+            </div>
+        </div>
+
+        <a class="btn-nav" href="{% url 'home' %}">Back to Home</a>
+    </main>
+</body>
+</html>
